@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>School Management System</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head><body>
+<section id="login">
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <div class="logo"><i class="bi bi-book-half"></i></div>
+    <h1 id="lgName">Green Valley High School</h1><p id="lgTag" class="muted">Learn • Grow • Excel</p>
+    <label for="u">Username</label><input id="u" class="form-control" autocomplete="username" required>
+    <label for="p">Password</label><input id="p" type="password" class="form-control" autocomplete="current-password" required>
+    <div id="lgErr" class="err" role="alert"></div>
+    <button class="btn btn-primary w-100" id="lgBtn">Sign in</button>
+  </form>
+</section>
+<div id="shell" class="d-none">
+  <aside id="sidebar">
+    <div class="brand"><div class="logo sm"><i class="bi bi-book-half"></i></div><div id="brandName">Green Valley High School</div></div>
+    <nav id="nav"></nav>
+    <button class="navitem" id="signout"><i class="bi bi-box-arrow-left"></i><span>Sign out</span></button>
+  </aside>
+  <div id="scrim"></div>
+  <div id="main">
+    <header class="topbar">
+      <button class="icon-btn" id="burger" aria-label="Open menu"><i class="bi bi-list"></i></button>
+      <div class="ttl"><h2 id="pgTitle">Dashboard</h2><span id="pgSub" class="muted"></span></div>
+      <div class="top-right">
+        <span class="datechip d-none d-md-inline-flex"><i class="bi bi-calendar3"></i><span id="today"></span></span>
+        <button class="icon-btn bell" id="bell" aria-label="Notifications"><i class="bi bi-bell"></i><b id="bellN" class="d-none">0</b></button>
+        <div class="dropdown"><button class="profile" data-bs-toggle="dropdown"><span class="av" id="av"></span><span class="d-none d-sm-inline" id="whoRole"></span><i class="bi bi-chevron-down"></i></button>
+          <ul class="dropdown-menu dropdown-menu-end"><li><span class="dropdown-item-text" id="whoName"></span></li><li><button class="dropdown-item" data-go="settings">Settings</button></li><li><button class="dropdown-item" id="signout2">Sign out</button></li></ul></div>
+      </div>
+    </header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <nav id="bottomnav"></nav>
+</div>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script>
+// Local test layer is loaded only when no Google backend URL is configured.
+if (!window.SMS_CONFIG.BACKEND_URL) {
+  ['dev/gas-mock.js', 'dev/gs.php?f=config', 'dev/gs.php?f=repo', 'dev/gs.php?f=validators', 'dev/gs.php?f=auth', 'dev/gs.php?f=audit',
+   'dev/gs.php?f=api', 'dev/gs.php?f=dashboard', 'dev/gs.php?f=students', 'dev/gs.php?f=teachers', 'dev/gs.php?f=classes',
+   'dev/gs.php?f=comms', 'dev/gs.php?f=setup', 'dev/dev-boot.js']
+    .forEach(function (s) { document.write('<script src="' + s + '"><\/script>'); });
+}
+</script>
+<script src="js/app.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/students.js"></script>
+<script src="js/teachers.js"></script>
+<script src="js/classes.js"></script>
+</body></html>
